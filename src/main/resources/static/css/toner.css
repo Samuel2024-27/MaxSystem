@@ -1,0 +1,138 @@
+/* ========== ESTILO GLOBAL ========== */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f6f7fb;
+    color: #222;
+    padding: 18px;
+}
+
+/* ========== CONTENEDOR PRINCIPAL ========== */
+.container {
+    max-width: 980px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px; /* más redondeado */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.10); /* sombra como tu estilo */
+    transition: 0.3s;
+}
+
+/* Hover suave como las cards del menú */
+.container:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* ========== TITULOS ========== */
+.hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.hdr h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* ========== FORMULARIOS ========== */
+.form-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin: 15px 0;
+    flex-wrap: wrap;
+}
+
+.form-row input[type="text"],
+.form-row input[type="number"],
+.form-row select {
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 10px; /* más suave */
+    min-width: 160px;
+    transition: box-shadow 0.2s;
+}
+
+/* Sombra cuando escribes */
+.form-row input:focus,
+.form-row select:focus {
+    box-shadow: 0 0 6px rgba(0, 123, 255, 0.3);
+    outline: none;
+}
+
+/* ========== BOTONES ========== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 0;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+}
+
+/* Botón azul tipo bootstrap */
+.btn-primary {
+    background: #0d6efd;
+    color: #fff;
+}
+
+/* Botón ghost */
+.btn-ghost {
+    background: transparent;
+    border: 1px solid #ddd;
+    color: #333;
+}
+
+/* ========== TABLA ========== */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.table th {
+    background: #f8d7da;  /* Igual al adminCard */
+    color: #222;
+    padding: 10px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.table td {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+.table tr:hover {
+    background: #fafafa;
+}
+
+/* ========== UTILIDADES ========== */
+.right {
+    margin-left: auto;
+}
+
+.small-muted {
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.icon-disk {
+    width: 20px;
+    height: 20px;
+}
+
+/* botones de acciones */
+.actions button {
+    margin-right: 6px;
+}

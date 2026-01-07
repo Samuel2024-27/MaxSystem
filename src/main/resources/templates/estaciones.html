@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Estaciones</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../static/css/admin.css">
+</head>
+<body class="bg-light">
+
+  <nav class="navbar navbar-dark bg-dark shadow">
+    <a class="navbar-brand fw-bold" href="#">MaxSystem</a>
+    <div class="d-flex align-items-center">
+      <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuLateral">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Menú lateral -->
+  <div class="offcanvas offcanvas-end bg-dark text-white" tabindex="-1" id="menuLateral">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title">Menú</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="list-unstyled">
+        <li><a href="inventario.html" class="text-white text-decoration-none d-block py-2">📦 Inventario</a></li>
+        <li><a href="#" class="text-white text-decoration-none d-block py-2" onclick="logout()">Cerrar sesión</a></li>
+      </ul>
+    </div>
+  </div>
+
+<div class="container mt-4">
+    <h2>🖥️ Estaciones</h2>
+    
+   <div id="detalleEstacion" class="text-center mb-3" style="display:none;">
+  <img id="imagenEstacionPrincipal" class="img-fluid rounded shadow mb-2" style="max-height:200px;">
+  <div id="estadoEstacion" class="fw-bold"></div>
+</div>
+
+    <div class="mb-3">
+      <button id="btnAgregar" class="btn btn-primary">➕ Agregar</button>
+      <button id="btnFiltrar" class="btn btn-secondary">🔍 Filtrar</button>
+      <button id="btnLimpiar" class="btn btn-warning">🧹 Limpiar</button>
+    </div>
+
+    <div class="row g-2 mb-3">
+      <div class="col"><input id="filtroEstacion" class="form-control" placeholder="Estación"></div>
+      <div class="col"><input id="filtroUsuario" class="form-control" placeholder="Usuario"></div>
+      <div class="col"><input id="filtroArea" class="form-control" placeholder="Área"></div>
+      <div class="col"><input id="filtroUbicacion" class="form-control" placeholder="Ubicación"></div>
+    </div>
+
+    <table id="tablaEstaciones" class="table table-bordered table-hover bg-white">
+      <thead class="table-dark">
+        <tr>
+          <th>Nombre</th>
+          <th>Área</th>
+          <th>Usuario</th>
+          <th>Sub-Labor</th>
+          <th>Programa</th>
+          <th>Variable</th>
+          <th>Tipo</th>
+          <th>Prioridad</th>
+          <th>Ubicación</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <!-- Modal Estacion -->
+  <div class="modal fade" id="modalEstacion" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">➕ Agregar Estación</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="formEstacion">
+            <input type="hidden" id="estacionId">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Nombre</label>
+                <input type="text" id="nombreEstacion" class="form-control" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Área</label>
+                <input type="text" id="area" class="form-control">
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Usuario</label>
+                <input type="text" id="usuario" class="form-control" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Sub-Labor</label>
+                <input type="text" id="subLabor" class="form-control">
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Programa</label>
+                <input type="text" id="programa" class="form-control">
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Variable</label>
+                <input type="text" id="variable" class="form-control">
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Tipo</label>
+                <input type="text" id="tipo" class="form-control">
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Prioridad</label>
+                <input type="text" id="prioridad" class="form-control">
+              </div>
+              <div class="col-md-12 mb-3">
+                <label class="form-label">Ubicación</label>
+                <input type="text" id="ubicacion" class="form-control">
+              </div>
+              <div class="col-md-12 mb-3">
+                <label class="form-label">Imagen</label>
+                <input type="file" id="imagen" class="form-control">
+                <img id="previewImagen" class="img-fluid mt-2 rounded shadow" style="max-height:150px; display:none;">
+              </div>
+
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" id="guardarEstacion" class="btn btn-primary">Guardar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Hoja de Vida -->
+  <div class="modal fade" id="modalHojaVida" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">📋 Hoja de Vida de Estación</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div id="infoEstacion"></div>
+          
+          <h6 class="mt-3">Dispositivos asociados:</h6>
+          <table class="table table-bordered bg-white">
+            <thead class="table-light">
+              <tr>
+                <th>Placa</th>
+                <th>Periférico</th>
+                <th>Marca</th>
+                <th>Fecha de Asignación</th>
+              </tr>
+            </thead>
+            <tbody id="tablaDispositivos"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<!-- Modal Etiqueta -->
+<div class="modal fade" id="modalEtiqueta" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Impresión de Etiqueta</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="formEtiqueta">
+          <input type="hidden" id="etiquetaId">
+          <div class="mb-2">
+            <label>Estación:</label>
+            <input type="text" id="etiquetaEstacion" class="form-control" readonly>
+          </div>
+          <div class="mb-2">
+            <label>Usuario:</label>
+            <input type="text" id="etiquetaUsuario" class="form-control">
+          </div>
+          <div class="mb-2">
+            <label>Sub-labor:</label>
+            <input type="text" id="etiquetaSubLabor" class="form-control">
+          </div>
+          <div class="mb-2">
+            <label>Programa:</label>
+            <input type="text" id="etiquetaPrograma" class="form-control">
+          </div>
+          <div class="mb-2">
+            <label>Variable:</label>
+            <input type="text" id="etiquetaVariable" class="form-control">
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success" onclick="guardarEtiqueta()">💾 Guardar</button>
+        <button type="button" class="btn btn-dark" onclick="imprimirEtiqueta()">🖨️ Imprimir</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  <!-- Toast -->
+  <div class="position-fixed top-0 end-0 p-3" style="z-index: 1055">
+    <div id="toastMsg" class="toast align-items-center text-white bg-success border-0">
+      <div class="d-flex">
+        <div class="toast-body" id="toastBody">✅ Operación exitosa</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../static/js/admin.js"></script>
+  <script src="../static/js/estaciones.js"></script>
+</body>
+</html>

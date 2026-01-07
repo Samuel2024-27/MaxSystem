@@ -1,0 +1,30 @@
+2026-01-07T07:25:28.586-05:00  INFO 8956 --- [MaxSystem] [main] c.M.MaxSystem.MaxSystemApplicationTests  : Starting MaxSystemApplicationTests using Java 17.0.17 with PID 8956 (started by Usuario in C:\Users\Usuario\Documents\Documentos - copia\MaxSystem)
+2026-01-07T07:25:28.598-05:00 DEBUG 8956 --- [MaxSystem] [main] c.M.MaxSystem.MaxSystemApplicationTests  : Running with Spring Boot v3.5.3, Spring v6.2.8
+2026-01-07T07:25:28.602-05:00  INFO 8956 --- [MaxSystem] [main] c.M.MaxSystem.MaxSystemApplicationTests  : No active profile set, falling back to 1 default profile: "default"
+2026-01-07T07:25:31.601-05:00  INFO 8956 --- [MaxSystem] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-01-07T07:25:32.035-05:00  INFO 8956 --- [MaxSystem] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 388 ms. Found 8 JPA repository interfaces.
+2026-01-07T07:25:33.497-05:00  INFO 8956 --- [MaxSystem] [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-01-07T07:25:33.642-05:00  INFO 8956 --- [MaxSystem] [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.18.Final
+2026-01-07T07:25:33.755-05:00  INFO 8956 --- [MaxSystem] [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-01-07T07:25:34.625-05:00  INFO 8956 --- [MaxSystem] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-01-07T07:25:34.759-05:00  INFO 8956 --- [MaxSystem] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-01-07T07:25:35.813-05:00  INFO 8956 --- [MaxSystem] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@32dbca45
+2026-01-07T07:25:35.818-05:00  INFO 8956 --- [MaxSystem] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-01-07T07:25:36.334-05:00  INFO 8956 --- [MaxSystem] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 8.0.43
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-01-07T07:25:39.199-05:00  INFO 8956 --- [MaxSystem] [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-01-07T07:25:39.522-05:00  INFO 8956 --- [MaxSystem] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-01-07T07:25:40.771-05:00  INFO 8956 --- [MaxSystem] [main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name customUserDetailsService
+2026-01-07T07:25:41.252-05:00  INFO 8956 --- [MaxSystem] [main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-01-07T07:25:45.215-05:00  WARN 8956 --- [MaxSystem] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-01-07T07:25:45.328-05:00  INFO 8956 --- [MaxSystem] [main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page template: index
+2026-01-07T07:25:47.551-05:00  INFO 8956 --- [MaxSystem] [main] c.M.MaxSystem.MaxSystemApplicationTests  : Started MaxSystemApplicationTests in 19.808 seconds (process running for 23.993)
+2026-01-07T07:25:49.140-05:00  INFO 8956 --- [MaxSystem] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-01-07T07:25:49.146-05:00  INFO 8956 --- [MaxSystem] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-01-07T07:25:49.182-05:00  INFO 8956 --- [MaxSystem] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

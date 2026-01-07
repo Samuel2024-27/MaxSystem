@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Recuperar Contraseña</title>
+  <link rel="stylesheet" href="../static/css/estilo.css">
+</head>
+<body>
+  <h2>Recuperar contraseña</h2>
+  <div class="recuperar-container">
+    
+    <form id="forgotForm">
+    <input type="email" id="email" placeholder="Correo" required>
+    <button type="submit">Enviar</button>
+  </form>
+
+
+  </div>
+  
+  <script>
+    document.getElementById("forgotForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("email").value;
+
+      const res = await fetch("http://localhost:8080/api/auth/forgot-password", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ email })
+      });
+
+      const text = await res.text();
+      alert(text);
+    });
+  </script>
+</body>
+</html>

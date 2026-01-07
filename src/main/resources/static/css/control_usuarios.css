@@ -1,0 +1,13 @@
+#adminCard {
+  background: #f8d7da;
+  border-radius: 12px;
+}
+#adminCard h5 {
+  font-weight: bold;
+}
+.card {
+  border-radius: 12px;
+}
+button:hover {
+  transform: scale(1.03);
+}

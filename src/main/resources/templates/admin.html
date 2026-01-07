@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Panel Principal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+
+</head>
+<body class="bg-light">
+
+  <nav class="navbar navbar-dark bg-dark shadow">
+  
+    <a class="navbar-brand fw-bold" href="#">MaxSystem</a>
+
+    <div class="d-flex align-items-center">
+
+        <div class="me-
+        " ><a href="perfil.html" class="btn btn-outline-light rounded-circle">
+          <i class="fas fa-user"> <img src="../image.png" width="40px" height="40px" alt=""></i>
+        </a></div>
+    <!-- Botón hamburguesa -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuLateral">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        </div>
+    </div>
+    </nav>
+
+
+      </div>
+   
+
+        
+<!-- Offcanvas lateral -->
+<div class="offcanvas offcanvas-end bg-dark text-white" tabindex="-1" id="menuLateral">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Menú</h5>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <ul class="list-unstyled">
+      <li><a href="#" class="text-white text-decoration-none d-block py-2" onclick="logout()">Cerrar sesión</a></li>
+
+    </ul>
+  </div>
+</div>
+
+
+    
+
+  <!-- Contenido principal -->
+  <div class="container py-5">
+    <h2 class="text-center mb-5 fw-bold">Menú Principal</h2>
+
+    <div class="row g-4">
+
+      <!-- Inventario -->
+      <div class="col-6 col-md-3">
+        <div class="card menu-card text-center shadow h-100" onclick="location.href='inventario.html'">
+          <div class="card-body">
+            <img src="../inventario.avif" alt="" width="290px">
+            <i class="fas fa-box fa-3x text-primary mb-3"></i>
+            <h6>Inventario</h6>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estaciones -->
+      <div class="col-6 col-md-3">
+        <div class="card menu-card text-center shadow h-100" onclick="location.href='estaciones.html'">
+          <div class="card-body">
+                <img src="../descarga.jpg" alt="">
+            <i class="fas fa-desktop fa-3x text-success mb-3"></i>
+            <h6>Estaciones</h6>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mantenimientos -->
+      <div class="col-6 col-md-3">
+        <div class="card menu-card text-center shadow h-100" onclick="location.href='mantenimientos.html'">
+          <div class="card-body">
+            <img src="../mantenimiento.jpeg" alt="" width="280px">
+            <i class="fas fa-tools fa-3x text-danger mb-3"></i>
+            <h6>Mantenimientos</h6>
+          </div>
+        </div>
+      </div>
+
+      <!-- Impresoras -->
+      <div class="col-6 col-md-3">
+        <div class="card menu-card text-center shadow h-100" onclick="location.href='impresoras.html'">
+          <div class="card-body">
+            <img src="../impresoras.jpeg" alt="" width="230px">
+            <i class="fas fa-print fa-3x text-dark mb-3"></i>
+            <h6>Impresoras</h6>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cámaras -->
+      <div class="col-6 col-md-3">
+        <div class="card menu-card text-center shadow h-100" onclick="location.href='camaras.html'">
+          <div class="card-body">
+            <i class="fas fa-video fa-3x text-warning mb-3"></i>
+            <h6>Cámaras</h6>
+          </div>
+        </div>
+      </div>
+
+      <!-- Control de usuarios -->
+      <div class="col-6 col-md-3">
+        <div class="card menu-card text-center shadow h-100" onclick="location.href='control_usuarios.html'">
+          <div class="card-body">
+            <img src="../image.png" alt="" width="150px">
+            <i class="fas fa-users-cog fa-3x text-info mb-3"></i>
+            <h6>Control de Usuarios</h6>
+          </div>
+        </div>
+      </div>
+
+      <!-- Base de datos -->
+      <div class="col-6 col-md-3">
+        <div class="card menu-card text-center shadow h-100" onclick="location.href='base_datos.html'">
+          <div class="card-body">
+            <i class="fas fa-database fa-3x text-secondary mb-3"></i>
+            <h6>Base de Datos</h6>
+          </div>
+        </div>
+      </div>
+
+      <!-- Copias y restauraciones -->
+      <div class="col-6 col-md-3">
+        <div class="card menu-card text-center shadow h-100" onclick="location.href='copias.html'">
+          <div class="card-body">
+            <i class="fas fa-sync-alt fa-3x text-primary mb-3"></i>
+            <h6>Copias y Restauraciones</h6>
+          </div>
+        </div>
+      </div>
+
+      <!-- Registro de toners -->
+      <div class="col-6 col-md-3">
+        <div class="card menu-card text-center shadow h-100" onclick="location.href='toner.html'">
+          <div class="card-body">
+            <img src="../tonerempresas1.png" alt="" width="200px">
+            <i class="fas fa-tint fa-3x text-success mb-3"></i>
+            <h6>Registro de Toners</h6>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>
+
+
+

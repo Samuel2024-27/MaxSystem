@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Registro Toners</title>
+  <link rel="stylesheet" href="../static/css/toner.css">
+  <script src="../static/js/admin.js"></script> <!-- debe exponer obtenerToken() -->
+  <script src="../static/js/toner.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <div class="hdr">
+      <h2>Registro de Toners</h2>
+      <div>
+        <button id="btnExport" class="btn btn-ghost">Exportar CSV</button>
+        <button id="btnRefresh" class="btn btn-ghost">Actualizar</button>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label for="modeloSelect">Ref. Toner:</label>
+      <select id="modeloSelect"></select>
+
+      <input type="text" id="nuevoModelo" placeholder="Agregar nuevo modelo (opcional)">
+      <label for="cantidad">Cantidad:</label>
+      <input type="number" id="cantidad" min="1" value="1">
+      <button id="btnGuardar" class="btn btn-primary">
+        <svg class="icon-disk" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 4h14v16H5z" stroke="#fff" stroke-width="1.2" fill="#0d6efd"/>
+          <rect x="7" y="7" width="10" height="4" rx="1" fill="#fff"/>
+        </svg>
+        Guardar
+      </button>
+      <div class="right small-muted" id="contadorRegistros">Registros: 0</div>
+    </div>
+
+    <table class="table" id="tablaRegistros">
+      <thead>
+        <tr><th>Modelo</th><th>Cantidad</th><th>Fecha</th><th>Acciones</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <h3>Modelos guardados</h3>
+    <table class="table" id="tablaModelos">
+      <thead><tr><th>Nombre</th><th>Acciones</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Panel Principal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../static/css/admin.css">
+</head>
+<body class="bg-light">
+
+  <nav class="navbar navbar-dark bg-dark shadow">
+    <a class="navbar-brand fw-bold" href="#">MaxSystem</a>
+    <div class="d-flex align-items-center">
+      <div class="me-2">
+        <a href="perfil.html" class="btn btn-outline-light rounded-circle">
+          <img src="../image.png" width="40" height="40" alt="perfil">
+        </a>
+      </div>
+      <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuLateral">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Offcanvas lateral -->
+  <div class="offcanvas offcanvas-end bg-dark text-white" tabindex="-1" id="menuLateral">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title">Menú</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="list-unstyled">
+        <li><a href="#" class="text-white text-decoration-none d-block py-2" onclick="logout()">Cerrar sesión</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container mt-4">
+    <h2>📦 Inventario</h2>
+
+    <div class="mb-3">
+      <button id="btnAgregar" class="btn btn-primary">➕ Agregar</button>
+      <button id="btnFiltrar" class="btn btn-secondary">🔍 Filtrar</button>
+      <button id="btnLimpiar" class="btn btn-warning">🧹 Limpiar</button>
+    </div>
+
+    <div class="row g-2 mb-3">
+      <div class="col"><input id="filtroNombre" class="form-control" placeholder="Por Nombre"></div>
+      <div class="col"><input id="filtroPlaca" class="form-control" placeholder="Placa"></div>
+      <div class="col"><input id="filtroAsignacion" class="form-control" placeholder="Asignación"></div>
+      <div class="col"><input id="filtroMac" class="form-control" placeholder="MAC"></div>
+    </div>
+
+    <table id="tablaInventario" class="table table-bordered table-hover bg-white">
+      <thead class="table-dark">
+        <tr>
+          <th>Placa</th>
+          <th>Nombre</th>
+          <th>Marca</th>
+          <th>Modelo</th>
+          <th>Serial</th>
+          <th>Fecha de Ingreso </th>
+          <th>MAC</th>
+          <th>Asignado a</th>
+          <th>Estado</th>          <!-- 👈 Nuevo -->
+          <th>Fecha Asignación</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <!-- Modal Inventario -->
+  <div class="modal fade" id="modalInventario" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">➕ Agregar Inventario</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="formInventario">
+            <input type="hidden" id="inventarioId">
+            <input type="hidden" id="asignadoAHidden">
+            <input type="hidden" id="estadoHidden">
+            <input type="hidden" id="fechaAsignacionHidden">
+            <div class="mb-3">
+              <label class="form-label">Nombre</label>
+              <input type="text" id="nombreActivo" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Marca</label>
+              <input type="text" id="marca" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Modelo</label>
+              <input type="text" id="modelo" class="form-control">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Serial</label>
+              <input type="text" id="serial" class="form-control">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">MAC</label>
+              <input type="text" id="mac" class="form-control">
+            </div>
+            
+            <div class="mb-3">
+              <label class="form-label">Fecha de Ingreso</label>
+              <input type="date" id="fecha" class="form-control" >
+            </div>
+
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" id="guardarInventario" class="btn btn-primary">Guardar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Asignar -->
+<div class="modal fade" id="modalAsignar" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">👤 Asignar Activo</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="formAsignar">
+          <input type="hidden" id="asignarId">
+          <div class="mb-3">
+            <label class="form-label">Asignar a (nombre):</label>
+            <input type="text" id="asignadoA" class="form-control" required>
+          </div>
+          <div class="mb-3">
+              <label class="form-label">Fecha de Asignación:</label>
+              <input type="date" id="fechaAsignacion" class="form-control">
+          </div>
+
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" id="guardarAsignacion" class="btn btn-primary">Guardar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!-- Toast -->
+  <div class="position-fixed top-0 end-0 p-3" style="z-index: 1055">
+    <div id="toastMsg" class="toast align-items-center text-white bg-success border-0">
+      <div class="d-flex">
+        <div class="toast-body" id="toastBody">✅ Operación exitosa</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../static/js/admin.js"></script>
+  <script src="../static/js/inventario.js"></script>
+</body>
+</html>
+
+

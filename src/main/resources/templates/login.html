@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - MaxSystem</title>
+    <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+    <div class="login-container">
+        <h2>Iniciar Sesión</h2>
+        <form id="loginForm">
+            <label for="usuario">Usuario:</label>
+            <input type="text" id="usuario" required>
+
+            <label for="password">Contraseña:</label>
+            <input type="password" id="password" required>
+
+            <button type="submit">Ingresar</button>
+            <button onclick="olvidocontrasña()">Olvidaste tu contraseña</button>
+        </form>
+        <p id="errorMsg" class="error">Usuario o contraseña incorrectos</p>
+    </div>
+    <script src="/js/login.js"></script>
+</body>
+</html>

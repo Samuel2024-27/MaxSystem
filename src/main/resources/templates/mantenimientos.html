@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Mantenimientos</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../static/css/admin.css">
+</head>
+<body class="bg-light">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-dark bg-dark shadow">
+    <a class="navbar-brand fw-bold" href="#">MaxSystem</a>
+    <div class="d-flex align-items-center">
+      <div class="me-2">
+        <a href="perfil.html" class="btn btn-outline-light rounded-circle">
+          <img src="../image.png" width="40" height="40" alt="perfil">
+        </a>
+      </div>
+      <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuLateral">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Menú lateral -->
+  <div class="offcanvas offcanvas-end bg-dark text-white" tabindex="-1" id="menuLateral">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title">Menú</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="list-unstyled">
+        <li><a href="#" class="text-white text-decoration-none d-block py-2" onclick="logout()">Cerrar sesión</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Contenido -->
+  <div class="container mt-4">
+    <h2>🛠️ Mantenimientos</h2>
+
+    <div class="mb-3">
+      <button id="btnAgregar" class="btn btn-primary">➕ Agregar</button>
+      <button id="btnFiltrar" class="btn btn-secondary">🔍 Filtrar</button>
+      <button id="btnLimpiar" class="btn btn-warning">🧹 Limpiar</button>
+    </div>
+
+    <!-- Filtros -->
+    <div class="row g-2 mb-3">
+      <div class="col"><input id="filtroEquipo" class="form-control" placeholder="Por Estación/Impresora"></div>
+      <div class="col"><input id="filtroTipo" class="form-control" placeholder="Tipo Mantenimiento"></div>
+      <div class="col"><input id="filtroSolicitado" class="form-control" placeholder="Solicitado por"></div>
+    </div>
+
+    <!-- Tabla -->
+    <table id="tablaMantenimientos" class="table table-bordered table-hover bg-white">
+      <thead class="table-dark">
+        <tr>
+          <th>Equipo</th>
+          <th>Tipo</th>
+          <th>Fecha</th>
+          <th>Materiales</th>
+          <th>Solicitado por</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <!-- Modal Agregar/Editar -->
+  <div class="modal fade" id="modalMantenimiento" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">➕ Nuevo Mantenimiento</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="formMantenimiento">
+            <input type="hidden" id="mantenimientoId">
+
+            <div class="mb-3">
+              <label class="form-label">Equipo</label>
+              <select id="tipoEquipo" class="form-select" required>
+                <option value="">Seleccione...</option>
+                <option value="Estación">Estación</option>
+                <option value="Impresora">Impresora</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Tipo de Mantenimiento</label>
+              <select id="tipoMantenimiento" class="form-select" required>
+                <option value="">Seleccione...</option>
+                <option value="Preventivo">Preventivo</option>
+                <option value="Correctivo">Correctivo</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Estación/Nombre</label>
+              <input list="listaEstaciones" id="estacion" class="form-control" required>
+              <datalist id="listaEstaciones"></datalist>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Materiales</label>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" value="Silicona" id="mat1">
+                <label class="form-check-label" for="mat1">Silicona</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" value="Toallas" id="mat2">
+                <label class="form-check-label" for="mat2">Toallas</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" value="Coraza" id="mat3">
+                <label class="form-check-label" for="mat3">Coraza</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" value="Amarres plásticos" id="mat4">
+                <label class="form-check-label" for="mat4">Amarres plásticos</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" value="Otro" id="matOtro">
+                <label class="form-check-label" for="matOtro">Otro</label>
+              </div>
+              <input type="text" id="materialOtro" class="form-control mt-2 d-none" placeholder="Especificar otro material">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Solicitado por</label>
+              <input type="text" id="solicitadoPor" class="form-control">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Notas</label>
+              <textarea id="notasObservaciones" class="form-control"></textarea>
+            </div>
+            <div class="mb-3">
+            <label for="fecha" class="form-label">Fecha</label>
+            <input type="date" id="fecha" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+            <label for="hora" class="form-label">Hora</label>
+            <input type="time" id="hora" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+            <label for="motivo" class="form-label">Motivo de Intervención</label>
+            <input type="text" id="motivo" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+            <label for="descripcionLabor" class="form-label">Descripción de labor realizada</label>
+            <textarea id="descripcionLabor" class="form-control" rows="3"></textarea>
+            </div>
+
+            <div class="mb-3">
+            <label for="realizado" class="form-label">Estado</label>
+            <select id="realizado" class="form-control">
+            <option value="REALIZADO">✅ Realizado</option>
+            <option value="NO REALIZADO">❌ No Realizado</option>
+            </select>
+            </div>
+
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" id="guardarMantenimiento" class="btn btn-primary">Guardar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+<!-- Modal Ficha -->
+<div class="modal fade" id="modalFicha" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content shadow-lg border-0 rounded-3">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title">📄 Ficha de Mantenimiento</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="detalleMantenimiento"></div>
+    </div>
+  </div>
+</div>
+
+  <!-- Toast -->
+  <div class="position-fixed top-0 end-0 p-3" style="z-index: 1055">
+    <div id="toastMsg" class="toast align-items-center text-white bg-success border-0">
+      <div class="d-flex">
+        <div class="toast-body" id="toastBody">✅ Operación exitosa</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../static/js/mantenimientos.js"></script>
+  <script src="../static/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Control de Usuarios</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../static/css/control_usuarios.css">
+</head>
+<body class="bg-light">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="dashboard.html">MaxSystem</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#sidebarMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="d-flex align-items-center">
+        <a href="perfil.html" class="btn btn-outline-light rounded-circle">
+          <i class="fas fa-user"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sidebar -->
+  <div class="collapse bg-dark" id="sidebarMenu">
+    <div class="p-3 text-white">
+      <h5 class="border-bottom pb-2">Menú</h5>
+      <ul class="nav flex-column">
+        <li class="nav-item"><a class="nav-link text-white" href="perfil.html">Perfil</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="#" onclick="logout()">Cerrar Sesión</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Contenido principal -->
+  <div class="container py-5">
+    <h2 class="text-center fw-bold mb-4">Control de Usuarios</h2>
+
+    <div class="row g-4">
+      <!-- Card Perfil Admin -->
+      <div class="col-md-4">
+        <div id="adminCard" class="card shadow-sm border-0 p-3">
+          <!-- Aquí se rellena con JS -->
+        </div>
+      </div>
+
+
+  <script src="../static/js/admin.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://kit.fontawesome.com/yourkit.js" crossorigin="anonymous"></script>
+</body>
+</html>
